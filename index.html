@@ -85,6 +85,21 @@
     .live-dot {
       animation: statusPulse 2s infinite ease-in-out;
     }
+
+    @media (max-width: 640px) {
+      header, nav {
+        flex-wrap: wrap !important;
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+        gap: 8px !important;
+      }
+      header span, nav span {
+        max-width: 100%;
+      }
+      header *:has(.live-dot) {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#090D16] text-[#F8FAFC] font-sans antialiased selection:bg-sky-400/20 selection:text-sky-200 overflow-x-hidden">
@@ -168,6 +183,15 @@
             class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-[#111827] hover:border-emerald-400 hover:text-emerald-200 active:scale-[0.99] text-[#F8FAFC] font-bold text-base px-7 py-3.5 transition-all"
           >
             <span>Generate Quick Brief</span>
+          </a>
+
+          <a
+            href="https://t.me/+213699936417"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-[#090D16] hover:border-sky-400 hover:text-sky-300 active:scale-[0.99] text-slate-100 font-bold text-sm sm:text-base px-6 py-3.5 transition-all"
+          >
+            <span>Telegram: +213 699 93 64 17</span>
           </a>
         </div>
       </div>
@@ -328,32 +352,119 @@
               <div class="p-4 bg-gradient-to-br from-sky-950/60 via-slate-900 to-[#0B1120] border-b border-slate-800 flex items-center justify-between gap-2">
                 <span class="font-mono text-[11px] font-semibold text-slate-300">
                   Hardware &amp; Booking UI
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="rounded-2xl border border-slate-700 bg-[#111827] p-6 sm:p-7">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <h3 class="text-lg font-extrabold text-emerald-300">Multi-Page Full Site</h3>
-                <span class="rounded-full bg-emerald-400/15 border border-emerald-400/30 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300">
-                  BROADER • DEEPER
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-400/15 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-300 whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+                  OPEN TO BUY
                 </span>
               </div>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                Structured across <strong>multiple sections or views</strong> so visitors can browse wider catalogs, detailed info, FAQs, or multiple offerings comfortably.
-              </p>
-              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400 font-mono font-bold">•</span>
-                  <span><strong>Turnaround:</strong> Standard multi-section build (3–5 days).</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400 font-mono font-bold">•</span>
-                  <span><strong>Price Point:</strong> Higher depth rate ($110 USDT/USDC).</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400 font-mono font-bold">•</span>
-                  <span><strong>Best For:</strong> Established shops, catalogs, and multi-topic brands.</span>
-                </li>
-              </ul>
+
+              <div class="p-6">
+                <h3 class="text-xl font-extrabold text-[#F8FAFC] mb-2">
+                  VoltBench
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                  Sharp technical service &amp; booking layout built for local repair shops, labs, and hardware teams.
+                </p>
+                <div class="rounded-xl border border-emerald-500/25 bg-emerald-950/25 p-3 text-xs text-emerald-200 leading-relaxed">
+                  <strong>Available to buy as-is or adapt:</strong> Ready to buy directly or customize for repair intake, diagnostics, or service bookings.
+                </div>
+              </div>
             </div>
+
+            <div class="px-6 pb-6 pt-2 flex flex-col gap-2">
+              <a
+                href="https://volltbench.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 hover:border-sky-400 hover:text-sky-300 text-[#F8FAFC] font-bold text-sm py-2.5 px-4 transition-colors"
+              >
+                <span>Preview VoltBench</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-buy-build="VoltBench (Hardware / Booking)"
+                class="buy-build-btn w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm py-2.5 px-4 transition-colors"
+              >
+                <span>Buy / Adapt VoltBench</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FORMATS & COMPARISON -->
+    <section id="formats" class="py-12 sm:py-16 px-4 sm:px-6 border-t border-slate-800/80 scroll-mt-16">
+      <div class="max-w-5xl mx-auto">
+        <div class="max-w-2xl mb-8">
+          <p class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400 mb-2">
+            BUILD FORMATS &amp; SCOPE
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F8FAFC] mb-2">
+            Pick the format that fits your launch speed and depth.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300">
+            Both formats ship fast, responsive, and free of bloated page builders.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-slate-700 bg-[#111827] p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-lg font-extrabold text-sky-300">1-Page Landing Page</h3>
+              <span class="rounded-full bg-sky-400/15 border border-sky-400/30 px-2.5 py-0.5 font-mono text-xs font-bold text-sky-300">
+                FAST • FOCUSED
+              </span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              A single high-converting scroll page built around one primary offer, product, or booking action.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-start gap-2">
+                <span class="text-sky-400 font-mono font-bold">•</span>
+                <span><strong>Turnaround:</strong> Rapid launch (24–48h).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-sky-400 font-mono font-bold">•</span>
+                <span><strong>Price Point:</strong> Flat rate ($50 USDT/USDC).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-sky-400 font-mono font-bold">•</span>
+                <span><strong>Best For:</strong> Launches, promos, waitlists, and single-service leads.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-slate-700 bg-[#111827] p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-lg font-extrabold text-emerald-300">Multi-Page Full Site</h3>
+              <span class="rounded-full bg-emerald-400/15 border border-emerald-400/30 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300">
+                BROADER • DEEPER
+              </span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Structured across <strong>multiple sections or views</strong> so visitors can browse wider catalogs, detailed info, FAQs, or multiple offerings comfortably.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-mono font-bold">•</span>
+                <span><strong>Turnaround:</strong> Standard multi-section build (3–5 days).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-mono font-bold">•</span>
+                <span><strong>Price Point:</strong> Higher depth rate ($110 USDT/USDC).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-mono font-bold">•</span>
+                <span><strong>Best For:</strong> Established shops, catalogs, and multi-topic brands.</span>
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -573,26 +684,6 @@
               <span>Email aghilesoussadi@gmail.com</span>
             </a>
           </div>
-
-          <!-- Telegram Contact -->
-          <a
-            id="telegram-link-btn"
-            href="https://t.me/+213699936417"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-slate-700 bg-[#090D16] hover:border-sky-400 active:scale-[0.99] px-5 py-3.5 transition-all group"
-          >
-            <span class="inline-flex items-center gap-3">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="text-sky-400" aria-hidden="true">
-                <path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.02 9.14-8.26c.4-.35-.09-.55-.62-.2L6.17 13.2 1.3 11.68c-1.06-.33-1.08-1.06.22-1.57L20.55 2.8c.88-.32 1.65.2 1.39 1.5z"/>
-              </svg>
-              <span class="flex flex-col text-left">
-                <span class="text-sm font-bold text-[#F8FAFC] group-hover:text-sky-300">Message on Telegram — Aghiles Ossd</span>
-                <span class="font-mono text-xs text-slate-400">0699936417</span>
-              </span>
-            </span>
-            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-400">Open →</span>
-          </a>
         </div>
       </div>
     </section>
@@ -605,7 +696,7 @@
         Aghiles Builds • v5 — Delivery &amp; Availability
       </div>
       <div class="font-mono text-[11px] text-slate-500">
-        aghilesoussadi@gmail.com • Telegram: 0699936417 (Aghiles Ossd) • USDT / USDC Accepted
+        aghilesoussadi@gmail.com • USDT / USDC Accepted
       </div>
     </div>
   </footer>
@@ -647,8 +738,12 @@
 
       function composeMessage() {
         const extra = briefNoteInput.value.trim();
-        const extraLine = extra ? `\nNotes / Brand: ${extra}` : '';
-        return `Hi Aghiles,\nI'm reaching out regarding: ${selectedOption}.${extraLine}\nPayment method: USDT / USDC\nPlease share next steps to get started.`;
+        const extraLine = extra ? `
+Notes / Brand: ${extra}` : '';
+        return `Hi Aghiles,
+I'm reaching out regarding: ${selectedOption}.${extraLine}
+Payment method: USDT / USDC
+Please share next steps to get started.`;
       }
 
       function updateBriefOutput() {
