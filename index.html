@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aghiles Builds — Fast, Mobile-First Web Builds (USDT / USDC)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Safeguard SVG sizing across mobile and desktop viewports */
+    svg {
+      flex-shrink: 0;
+    }
+
+    /* Filter tab states */
+    .filter-tab {
+      border: 1.5px solid #1E293B;
+      background-color: #111827;
+      color: #94A3B8;
+      transition: all 0.16s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: #334155;
+      color: #F8FAFC;
+    }
+
+    .filter-tab.is-active {
+      border-color: #38BDF8;
+      background-color: rgba(56, 189, 248, 0.14);
+      color: #F8FAFC;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Interactive brief option buttons */
+    .brief-choice {
+      border: 1.5px solid #1E293B;
+      background-color: #090D16;
+      color: #94A3B8;
+      transition: all 0.16s ease;
+    }
+
+    .brief-choice:hover {
+      border-color: #334155;
+      color: #F8FAFC;
+    }
+
+    .brief-choice.is-selected {
+      border-color: #34D399;
+      background-color: rgba(52, 211, 153, 0.12);
+      color: #ECFDF5;
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.2);
+    }
+
+    @keyframes statusPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.88);
+      }
+    }
+
+    .live-dot {
+      animation: statusPulse 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-[#090D16] text-[#F8FAFC] font-sans antialiased selection:bg-sky-400/20 selection:text-sky-200 overflow-x-hidden">
+  <!-- 1. TOP STICKY HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#090D16]/95 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Name + Subtle v4 Badge -->
+      <div class="flex items-center gap-2 min-w-0 shrink-0">
+        <a href="#" class="flex items-center gap-2 shrink-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-slate-950 flex items-center justify-center shadow-sm shadow-sky-500/25 shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <span class="font-extrabold text-base sm:text-lg tracking-tight text-[#F8FAFC] whitespace-nowrap">
+            Aghiles <span class="text-sky-400">Builds</span>
+          </span>
+        </a>
+
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap select-none">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot shrink-0"></span>
+          <span>v5 — Delivery &amp; Availability</span>
+        </span>
+      </div>
+
+      <!-- Anchor Navigation (Work, Formats, Delivery, Contact) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+        <a href="#work" class="hover:text-[#F8FAFC] transition-colors">Work</a>
+        <a href="#formats" class="hover:text-[#F8FAFC] transition-colors">Formats</a>
+        <a href="#delivery" class="hover:text-[#F8FAFC] transition-colors">Delivery</a>
+        <a href="#contact" class="hover:text-[#F8FAFC] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Quick Anchor Pill -->
+      <div class="flex md:hidden items-center gap-1.5 shrink-0">
+        <a href="#work" class="rounded-lg border border-slate-800 bg-[#111827] px-2.5 py-1.5 text-xs font-mono font-semibold text-slate-200 hover:border-sky-400">
+          Work
+        </a>
+        <a href="#contact" class="rounded-lg bg-sky-400 px-2.5 py-1.5 text-xs font-mono font-bold text-slate-950 hover:bg-sky-300">
+          Brief
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="pt-10 pb-14 sm:pt-18 sm:pb-20 px-4 sm:px-6 border-b border-slate-800/80 bg-[radial-gradient(ellipse_at_top,_rgba(56,189,248,0.12),_transparent_65%)]">
+      <div class="max-w-3xl mx-auto text-left sm:text-center">
+        <div class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-[#111827] px-3 py-1 text-xs font-mono font-semibold text-sky-400 mb-5">
+          <span>ZERO BLOAT</span>
+          <span class="text-slate-600">•</span>
+          <span class="text-emerald-300">FIXED USDT / USDC RATES</span>
+          <span class="text-slate-600">•</span>
+          <span class="text-slate-300">FAST TURNAROUND</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F8FAFC] leading-[1.13] mb-4">
+          Fast, mobile-first web builds that <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">ship without bloat.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-8">
+          Clean, high-contrast pages engineered for real mobile screens and instant load times. Start a fresh custom build, or buy and rebrand one of my live ready-to-launch builds in <strong>USDT / USDC</strong>.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <a
+            href="#work"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-400 hover:bg-sky-300 active:scale-[0.99] text-slate-950 font-bold text-base px-7 py-3.5 shadow-lg shadow-sky-400/20 transition-all"
+          >
+            <span>Explore Work &amp; Availability</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-[#111827] hover:border-emerald-400 hover:text-emerald-200 active:scale-[0.99] text-[#F8FAFC] font-bold text-base px-7 py-3.5 transition-all"
+          >
+            <span>Generate Quick Brief</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED WORK WITH AVAILABILITY FILTER TABS -->
+    <section id="work" class="py-12 sm:py-16 px-4 sm:px-6 scroll-mt-16">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+          <div>
+            <p class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400 mb-2">
+              FEATURED WORK &amp; LIVE STATUS
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F8FAFC]">
+              One claimed client site. Two builds open to buy.
+            </h2>
+          </div>
+
+          <!-- Filter Tabs: All Builds | Open to Buy | Taken -->
+          <div class="flex flex-wrap items-center gap-2" id="availability-tabs" role="tablist" aria-label="Filter builds by availability">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-status="all"
+              class="filter-tab is-active rounded-xl px-3.5 py-2 text-xs font-mono font-bold"
+            >
+              All Builds (3)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-status="open"
+              class="filter-tab rounded-xl px-3.5 py-2 text-xs font-mono font-bold"
+            >
+              Open to Buy (2)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-status="taken"
+              class="filter-tab rounded-xl px-3.5 py-2 text-xs font-mono font-bold"
+            >
+              Taken (1)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Project Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="builds-grid">
+          <!-- Card 1: Oussadi Filters (TAKEN — Client Owned) -->
+          <article
+            data-availability="taken"
+            class="build-card rounded-2xl border border-amber-500/35 bg-[#111827] flex flex-col justify-between overflow-hidden"
+          >
+            <div>
+              <div class="p-4 bg-gradient-to-br from-amber-950/40 via-slate-900 to-[#0B1120] border-b border-slate-800 flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold text-slate-300">
+                  Auto Parts &amp; Filters
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-400/15 px-2.5 py-1 font-mono text-[11px] font-bold text-amber-200 whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  TAKEN — Client Owned
+                </span>
+              </div>
+
+              <div class="p-6">
+                <h3 class="text-xl font-extrabold text-[#F8FAFC] mb-2">
+                  Oussadi Filters
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                  Real-world automotive filter &amp; parts catalog built for local search and quick customer lookup.
+                </p>
+                <div class="rounded-xl border border-amber-500/25 bg-amber-950/25 p-3 text-xs text-amber-200/95 leading-relaxed">
+                  <strong>Already claimed / picked by someone:</strong> This build is actively owned and not available for resale—featured here as proof of a real-world commercial build.
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex flex-col gap-2">
+              <a
+                href="https://oussafilters.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 hover:border-amber-400 hover:text-amber-200 text-[#F8FAFC] font-bold text-sm py-3 px-4 transition-colors"
+              >
+                <span>Inspect Live Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: DipPulse (OPEN TO BUY) -->
+          <article
+            data-availability="open"
+            class="build-card rounded-2xl border border-emerald-500/40 bg-[#111827] hover:border-emerald-400 transition-all flex flex-col justify-between overflow-hidden shadow-lg shadow-emerald-950/20"
+          >
+            <div>
+              <div class="p-4 bg-gradient-to-br from-emerald-950/60 via-slate-900 to-[#0B1120] border-b border-slate-800 flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold text-slate-300">
+                  Crypto &amp; Alerts UI
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-400/15 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-300 whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+                  OPEN TO BUY
+                </span>
+              </div>
+
+              <div class="p-6">
+                <h3 class="text-xl font-extrabold text-[#F8FAFC] mb-2">
+                  DipPulse
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                  High-contrast dark-mode alert experience designed for fast scanability and instant conversion.
+                </p>
+                <div class="rounded-xl border border-emerald-500/25 bg-emerald-950/25 p-3 text-xs text-emerald-200 leading-relaxed">
+                  <strong>Available to buy as-is or adapt:</strong> Ready to license/buy directly or rebrand for your crypto, trading, or price-alert product.
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex flex-col gap-2">
+              <a
+                href="https://dippulse.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 hover:border-sky-400 hover:text-sky-300 text-[#F8FAFC] font-bold text-sm py-2.5 px-4 transition-colors"
+              >
+                <span>Preview DipPulse</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-buy-build="DipPulse (Crypto / Alerts)"
+                class="buy-build-btn w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm py-2.5 px-4 transition-colors"
+              >
+                <span>Buy / Adapt DipPulse</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: VoltBench (OPEN TO BUY) -->
+          <article
+            data-availability="open"
+            class="build-card rounded-2xl border border-emerald-500/40 bg-[#111827] hover:border-emerald-400 transition-all flex flex-col justify-between overflow-hidden shadow-lg shadow-emerald-950/20"
+          >
+            <div>
+              <div class="p-4 bg-gradient-to-br from-sky-950/60 via-slate-900 to-[#0B1120] border-b border-slate-800 flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold text-slate-300">
+                  Hardware &amp; Booking UI
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-2xl border border-slate-700 bg-[#111827] p-6 sm:p-7">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-lg font-extrabold text-emerald-300">Multi-Page Full Site</h3>
+                <span class="rounded-full bg-emerald-400/15 border border-emerald-400/30 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300">
+                  BROADER • DEEPER
+                </span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Structured across <strong>multiple sections or views</strong> so visitors can browse wider catalogs, detailed info, FAQs, or multiple offerings comfortably.
+              </p>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-mono font-bold">•</span>
+                  <span><strong>Turnaround:</strong> Standard multi-section build (3–5 days).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-mono font-bold">•</span>
+                  <span><strong>Price Point:</strong> Higher depth rate ($110 USDT/USDC).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-400 font-mono font-bold">•</span>
+                  <span><strong>Best For:</strong> Established shops, catalogs, and multi-topic brands.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison Matrix -->
+        <div class="mt-7 rounded-2xl border border-slate-800 bg-[#111827] overflow-hidden shadow-xl shadow-black/30">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[540px]">
+              <thead>
+                <tr class="border-b border-slate-800 bg-[#090D16] font-mono text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 sm:px-5 text-slate-400 font-bold">Comparison</th>
+                  <th class="py-3.5 px-4 sm:px-5 text-sky-400 font-bold">1-Page Landing Page</th>
+                  <th class="py-3.5 px-4 sm:px-5 text-emerald-400 font-bold">Multi-Page Full Site</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                <tr>
+                  <td class="py-3.5 px-4 sm:px-5 font-semibold text-slate-200">Layout Scope</td>
+                  <td class="py-3.5 px-4 sm:px-5 text-slate-300">Single focused scroll funnel with one clear action</td>
+                  <td class="py-3.5 px-4 sm:px-5 text-slate-300">Multi-page or multi-section catalog &amp; info views</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 sm:px-5 font-semibold text-slate-200">Speed vs. Depth</td>
+                  <td class="py-3.5 px-4 sm:px-5 text-slate-300">Fastest launch (24–48h) for campaigns &amp; bookings</td>
+                  <td class="py-3.5 px-4 sm:px-5 text-slate-300">Deeper structure (3–5 days) for broader browsing</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 sm:px-5 font-semibold text-slate-200">Live Examples</td>
+                  <td class="py-3.5 px-4 sm:px-5 font-mono text-xs text-sky-300">DipPulse &amp; VoltBench</td>
+                  <td class="py-3.5 px-4 sm:px-5 font-mono text-xs text-emerald-300">Oussadi Filters</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 sm:px-5 font-semibold text-slate-200">USDT / USDC Rate</td>
+                  <td class="py-3.5 px-4 sm:px-5 font-mono text-xs text-slate-200">$50 USDT / USDC</td>
+                  <td class="py-3.5 px-4 sm:px-5 font-mono text-xs text-slate-200">$110 USDT / USDC</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. HOW DELIVERY WORKS (PREVIEW FIRST, CLEAN SOURCE & SAFE USDT/USDC SETTLEMENT) -->
+    <section id="delivery" class="py-12 sm:py-16 px-4 sm:px-6 border-t border-slate-800/80 scroll-mt-16">
+      <div class="max-w-5xl mx-auto">
+        <div class="max-w-2xl mb-8">
+          <p class="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400 mb-2">
+            HOW DELIVERY WORKS
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F8FAFC] mb-2">
+            Preview first. Own clean code. Settle safely in USDT / USDC.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300">
+            Every handover is straightforward—you review a live preview before final settlement, receive standalone code with zero build-step bloat, and can host it anywhere.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Step 1: Preview-First Review -->
+          <div class="rounded-2xl border border-slate-800 bg-[#111827] p-6">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-400/10 border border-sky-400/25 text-sky-400 font-mono font-bold text-sm mb-4">
+              01
+            </div>
+            <h3 class="text-base font-bold text-[#F8FAFC] mb-1.5">Preview-First Review</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Inspect live previews on desktop and mobile first—whether testing an open build like <strong>DipPulse</strong> or <strong>VoltBench</strong> or reviewing rebranded copy and links before final handoff.
+            </p>
+          </div>
+
+          <!-- Step 2: Clean Standalone Source Code -->
+          <div class="rounded-2xl border border-slate-800 bg-[#111827] p-6">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-400/10 border border-sky-400/25 text-sky-400 font-mono font-bold text-sm mb-4">
+              02
+            </div>
+            <h3 class="text-base font-bold text-[#F8FAFC] mb-1.5">Clean Standalone Code (.zip / GitHub)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Delivered as a tidy <strong>.zip</strong> package or <strong>GitHub</strong> handoff with zero heavy frameworks or build-step bloat—ready to host anywhere (Netlify, Vercel, cPanel, or custom hosting).
+            </p>
+          </div>
+
+          <!-- Step 3: Safe USDT / USDC Settlement -->
+          <div class="rounded-2xl border border-slate-800 bg-[#111827] p-6">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-400/10 border border-emerald-400/25 text-emerald-400 font-mono font-bold text-sm mb-4">
+              03
+            </div>
+            <h3 class="text-base font-bold text-[#F8FAFC] mb-1.5">Safe USDT / USDC Settlement</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              We confirm the exact token (<strong>USDT</strong> or <strong>USDC</strong>) and network upfront, verify payment on-chain, and release the final source package cleanly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRICING & INTERACTIVE QUICK BRIEF (USDT / USDC) -->
+    <section id="contact" class="py-12 sm:py-16 px-4 sm:px-6 border-t border-slate-800/80 scroll-mt-16">
+      <div class="max-w-4xl mx-auto">
+        <div class="max-w-2xl mb-8">
+          <p class="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400 mb-2">
+            USDT / USDC PRICING &amp; QUICK BRIEF
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F8FAFC] mb-2">
+            Pick a format or open build, then send your brief.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300">
+            Select an option below to auto-generate a ready-to-copy message or launch a pre-filled email to <span class="font-mono text-sky-300">aghilesoussadi@gmail.com</span>.
+          </p>
+        </div>
+
+        <!-- Fixed USDT/USDC Rates Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div class="rounded-2xl border border-slate-800 bg-[#111827] p-5">
+            <div class="font-mono text-xs text-sky-400 font-bold uppercase">1-Page Landing Page</div>
+            <div class="font-mono text-2xl font-extrabold text-[#F8FAFC] mt-1">$50 <span class="text-xs text-slate-400">USDT/USDC</span></div>
+            <p class="text-xs text-slate-400 mt-1.5">Focused single CTA • Fast 24–48h turnaround</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-[#111827] p-5">
+            <div class="font-mono text-xs text-emerald-400 font-bold uppercase">Buy / Adapt Open Build</div>
+            <div class="font-mono text-2xl font-extrabold text-[#F8FAFC] mt-1">$45 <span class="text-xs text-slate-400">USDT/USDC</span></div>
+            <p class="text-xs text-slate-400 mt-1.5">DipPulse or VoltBench • Rebrand &amp; deploy fast</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-[#111827] p-5">
+            <div class="font-mono text-xs text-amber-300 font-bold uppercase">Multi-Page Full Site</div>
+            <div class="font-mono text-2xl font-extrabold text-[#F8FAFC] mt-1">$110 <span class="text-xs text-slate-400">USDT/USDC</span></div>
+            <p class="text-xs text-slate-400 mt-1.5">Broader catalog/sections • Higher structural depth</p>
+          </div>
+        </div>
+
+        <!-- Interactive Brief Builder -->
+        <div class="rounded-2xl border border-slate-800 bg-[#111827] p-5 sm:p-8 shadow-xl shadow-black/30">
+          <div class="mb-5">
+            <label class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+              Select Project or Open Build Option
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="brief-options">
+              <button
+                type="button"
+                data-brief-option="1-Page Landing Page ($50 USDT/USDC)"
+                class="brief-choice is-selected rounded-xl py-3 px-3.5 text-xs sm:text-sm font-bold text-left"
+              >
+                1-Page Landing Page — $50 USDT/USDC
+              </button>
+              <button
+                type="button"
+                data-brief-option="Multi-Page Full Site ($110 USDT/USDC)"
+                class="brief-choice rounded-xl py-3 px-3.5 text-xs sm:text-sm font-bold text-left"
+              >
+                Multi-Page Full Site — $110 USDT/USDC
+              </button>
+              <button
+                type="button"
+                data-brief-option="Buy / Adapt DipPulse ($45 USDT/USDC)"
+                class="brief-choice rounded-xl py-3 px-3.5 text-xs sm:text-sm font-bold text-left"
+              >
+                Buy / Adapt DipPulse — $45 USDT/USDC
+              </button>
+              <button
+                type="button"
+                data-brief-option="Buy / Adapt VoltBench ($45 USDT/USDC)"
+                class="brief-choice rounded-xl py-3 px-3.5 text-xs sm:text-sm font-bold text-left"
+              >
+                Buy / Adapt VoltBench — $45 USDT/USDC
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label for="brief-note" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">
+              Optional Brand Name or Notes
+            </label>
+            <input
+              id="brief-note"
+              type="text"
+              placeholder="e.g. Brand name, target launch date, or preferred chain (TRC20 / Polygon / Solana)..."
+              class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+
+          <!-- Auto-Generated Message Box -->
+          <div class="mb-6 rounded-xl border border-slate-800 bg-[#090D16] p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                Auto-Generated Brief
+              </span>
+              <span class="font-mono text-[11px] text-slate-400">
+                aghilesoussadi@gmail.com
+              </span>
+            </div>
+            <p id="generated-message" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line font-mono"></p>
+          </div>
+
+          <!-- Copy & Email Actions -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              id="copy-message-btn"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-[0.99] text-slate-950 font-bold text-sm py-3.5 px-5 shadow-lg shadow-emerald-400/15 transition-all"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copy-message-label">Copy Message</span>
+            </button>
+
+            <a
+              id="email-link-btn"
+              href="mailto:aghilesoussadi@gmail.com"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-[#090D16] hover:border-sky-400 hover:text-sky-300 active:scale-[0.99] text-[#F8FAFC] font-bold text-sm py-3.5 px-5 transition-all"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>Email aghilesoussadi@gmail.com</span>
+            </a>
+          </div>
+
+          <!-- Telegram Contact -->
+          <a
+            id="telegram-link-btn"
+            href="https://t.me/+213699936417"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-slate-700 bg-[#090D16] hover:border-sky-400 active:scale-[0.99] px-5 py-3.5 transition-all group"
+          >
+            <span class="inline-flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="text-sky-400" aria-hidden="true">
+                <path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.02 9.14-8.26c.4-.35-.09-.55-.62-.2L6.17 13.2 1.3 11.68c-1.06-.33-1.08-1.06.22-1.57L20.55 2.8c.88-.32 1.65.2 1.39 1.5z"/>
+              </svg>
+              <span class="flex flex-col text-left">
+                <span class="text-sm font-bold text-[#F8FAFC] group-hover:text-sky-300">Message on Telegram — Aghiles Ossd</span>
+                <span class="font-mono text-xs text-slate-400">0699936417</span>
+              </span>
+            </span>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-400">Open →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="border-t border-slate-800/90 bg-[#090D16] py-8 px-4 sm:px-6 text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="font-medium text-slate-300">
+        Aghiles Builds • v5 — Delivery &amp; Availability
+      </div>
+      <div class="font-mono text-[11px] text-slate-500">
+        aghilesoussadi@gmail.com • Telegram: 0699936417 (Aghiles Ossd) • USDT / USDC Accepted
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Filter & Brief Generator Script -->
+  <script>
+    (function () {
+      // 1. Availability Filter Tabs ('All Builds', 'Open to Buy', 'Taken')
+      const filterTabs = document.querySelectorAll('#availability-tabs .filter-tab');
+      const buildCards = document.querySelectorAll('.build-card');
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const status = tab.dataset.status;
+
+          filterTabs.forEach((t) => {
+            const active = t.dataset.status === status;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          buildCards.forEach((card) => {
+            const matches = status === 'all' || card.dataset.availability === status;
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+
+      // 2. Quick Brief Option Selection, Auto-Message & Copy/Mailto
+      let selectedOption = '1-Page Landing Page ($50 USDT/USDC)';
+
+      const briefChoiceButtons = document.querySelectorAll('#brief-options .brief-choice');
+      const buyBuildButtons = document.querySelectorAll('.buy-build-btn');
+      const briefNoteInput = document.getElementById('brief-note');
+      const generatedMessageEl = document.getElementById('generated-message');
+      const copyMessageBtn = document.getElementById('copy-message-btn');
+      const copyMessageLabel = document.getElementById('copy-message-label');
+      const emailLinkBtn = document.getElementById('email-link-btn');
+
+      function composeMessage() {
+        const extra = briefNoteInput.value.trim();
+        const extraLine = extra ? `\nNotes / Brand: ${extra}` : '';
+        return `Hi Aghiles,\nI'm reaching out regarding: ${selectedOption}.${extraLine}\nPayment method: USDT / USDC\nPlease share next steps to get started.`;
+      }
+
+      function updateBriefOutput() {
+        const msg = composeMessage();
+        generatedMessageEl.textContent = msg;
+
+        const subject = encodeURIComponent(`Aghiles Builds Inquiry — ${selectedOption}`);
+        const body = encodeURIComponent(msg);
+        emailLinkBtn.href = `mailto:aghilesoussadi@gmail.com?subject=${subject}&body=${body}`;
+      }
+
+      function selectBriefOption(optionLabel, scrollToBrief) {
+        selectedOption = optionLabel;
+        briefChoiceButtons.forEach((btn) => {
+          btn.classList.toggle('is-selected', btn.dataset.briefOption === selectedOption);
+        });
+        updateBriefOutput();
+
+        if (scrollToBrief) {
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      briefChoiceButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectBriefOption(btn.dataset.briefOption, false);
+        });
+      });
+
+      buyBuildButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const buildName = btn.dataset.buyBuild;
+          const matchingOption = buildName.includes('DipPulse')
+            ? 'Buy / Adapt DipPulse ($45 USDT/USDC)'
+            : 'Buy / Adapt VoltBench ($45 USDT/USDC)';
+          selectBriefOption(matchingOption, true);
+        });
+      });
+
+      briefNoteInput.addEventListener('input', updateBriefOutput);
+
+      copyMessageBtn.addEventListener('click', () => {
+        const msg = composeMessage();
+        const helperTextarea = document.createElement('textarea');
+        helperTextarea.value = msg;
+        document.body.appendChild(helperTextarea);
+        helperTextarea.select();
+        try {
+          document.execCommand('copy');
+          copyMessageLabel.textContent = 'Copied!';
+          setTimeout(() => {
+            copyMessageLabel.textContent = 'Copy Message';
+          }, 1800);
+        } catch (e) {
+          copyMessageLabel.textContent = 'Selected';
+        }
+        document.body.removeChild(helperTextarea);
+      });
+
+      // Initial message render
+      updateBriefOutput();
+    })();
+  </script>
+</body>
+</html>
